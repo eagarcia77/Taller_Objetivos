@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Taller: Objetivos de aprendizaje con metodologías activas | UCAN-PPOHA</title>
+  <meta name="description" content="Contenido del taller en HTML con tablas y gráficas." />
+  <style>
+    :root{
+      --font-scale: 1;
+      --inter-green:#007B5F;
+      --inter-yellow:#FED141;
+      --ink:#0f172a;
+      --muted:#475569;
+      --card:#ffffff;
+      --bg:#f2f4f7; /* gris clarito */
+      --ring: 0 0 0 3px rgba(0,123,95,.25);
+      --radius:16px;
+      --shadow: 0 10px 30px rgba(2,6,23,.08);
+      --max: 1260px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    
+    html{font-size: calc(16px * var(--font-scale, 1));}
+body{margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif; color:var(--ink); background: var(--bg);}
+    a{color:inherit}
+    :focus-visible{outline:none; box-shadow:var(--ring); border-radius:10px}
+    .skip{position:absolute; left:-999px; top:10px; background:var(--card); padding:.6rem .9rem; border-radius:12px; box-shadow:var(--shadow); border:1px solid rgba(2,6,23,.10);}
+    .skip:focus{left:12px; z-index:9999}
+
+    header{position:sticky; top:0; z-index:50; background: rgba(242,244,247,.92); backdrop-filter: blur(8px); border-bottom:1px solid rgba(2,6,23,.08);}
+    .wrap{max-width:var(--max); margin:0 auto; padding:14px 18px;}
+    .top{display:flex; align-items:center; justify-content:space-between; gap:16px;}
+    .brand{display:flex; align-items:center; gap:14px; min-width:0;}
+    .brand img{display:block; height:44px; width:auto; filter: drop-shadow(0 6px 12px rgba(2,6,23,.10));}
+    .divider{width:1px; height:34px; background:rgba(2,6,23,.12);}
+    .actions{display:flex; gap:10px; align-items:center; flex-wrap:wrap;}
+    .btn{display:inline-flex; align-items:center; justify-content:center; padding:10px 14px; border-radius:999px; border:1px solid rgba(2,6,23,.10); background:var(--card); text-decoration:none; font-weight:600; color:var(--ink); box-shadow: 0 10px 20px rgba(2,6,23,.06); transition: transform .08s ease, box-shadow .2s ease; white-space:nowrap;}
+    .btn:hover{transform: translateY(-1px)}
+    .btn.primary{background: linear-gradient(90deg, var(--inter-green), #0a8c6b); color:white; border-color: rgba(0,0,0,0);}
+    .btn.primary:hover{box-shadow: 0 14px 30px rgba(0,123,95,.22)}
+    .btn.ghost{background:transparent; box-shadow:none;}
+
+    main{padding: 86px 14px 46px;}
+    .card{max-width:var(--max); margin:0 auto; background:var(--card); border-radius: calc(var(--radius) + 4px); box-shadow: var(--shadow); border: 1px solid rgba(2,6,23,.10); overflow: visible;}
+    .card-head{padding: 22px 22px 14px; border-bottom: 1px solid rgba(2,6,23,.08); border-top-left-radius: calc(var(--radius) + 4px); border-top-right-radius: calc(var(--radius) + 4px); background: linear-gradient(90deg, rgba(0,123,95,.10), rgba(254,209,65,.18));}
+    .pill{display:inline-flex; gap:8px; align-items:center; padding:6px 10px; margin-bottom:10px; border-radius:999px; border:1px solid rgba(2,6,23,.10); background: rgba(254,209,65,.18); font-weight:800; color:#0b3b2f; font-size:.86rem;}
+    h1{margin:0; font-size: clamp(1.35rem, 2.4vw, 1.85rem); line-height:1.2;}
+    .subtitle{margin:.55rem 0 0; color:var(--muted); max-width: 100ch; text-align: justify; hyphens:auto; line-height:1.6;}
+    .card-body{padding: 18px 22px 24px;}
+
+    details.toc-top{border:1px solid rgba(2,6,23,.10); border-radius: var(--radius); padding:12px 12px; background:#fff; margin-bottom: 18px;}
+    details.toc-top > summary{cursor:pointer; font-weight:800; list-style:none;}
+    details.toc-top > summary::-webkit-details-marker{display:none}
+    .chips{display:flex; flex-wrap:wrap; gap:10px; margin-top:10px;}
+    .chip{display:inline-flex; align-items:center; padding:8px 10px; border-radius:999px; border:1px solid rgba(2,6,23,.10); background: rgba(0,123,95,.06); text-decoration:none; font-weight:700; font-size:.92rem;}
+    .chip:hover{background: rgba(254,209,65,.20);}
+
+    .section + .section{border-top:1px solid rgba(2,6,23,.08);}
+    .section{padding: 18px 0;}
+    .section-head{display:flex; flex-direction:column; gap:6px;}
+    .kicker{font-size:.82rem; font-weight:800; letter-spacing:.06em; color: var(--inter-green); text-transform:uppercase;}
+    .section h2{margin:0; font-size:1.18rem;}
+    .section-body p{margin:0 0 12px; color:#1f2937; text-align: justify; hyphens:auto; line-height:1.65;}
+    .section-body ul, .section-body ol{margin: 0 0 12px; padding-left: 20px; color:#1f2937; line-height:1.6;}
+    .section-body li{margin: 6px 0;}
+    .checklist li{list-style: "☐  ";}
+
+    .table-wrap{overflow-x:auto; -webkit-overflow-scrolling: touch; border:1px solid rgba(2,6,23,.10); border-radius: var(--radius); background:#fff; margin: 10px 0 14px;}
+    table{border-collapse: collapse; width:100%; table-layout: auto;}
+    th, td{border-bottom:1px solid rgba(2,6,23,.10); padding:10px 10px; vertical-align: top; text-align:left; white-space: normal; word-break: break-word; overflow-wrap: anywhere; font-size: 0.95rem; line-height: 1.45;}
+    th{background: rgba(0,123,95,.08); font-weight:900;}
+    tr:last-child td{border-bottom:none}
+
+    .slide-figure{margin: 12px 0 0; border:1px solid rgba(2,6,23,.10); border-radius: var(--radius); overflow:hidden; background:#fff;}
+    .slide-img{display:block; width:100%; height:auto;}
+    .slide-figure figcaption{padding:10px 12px; color:var(--muted); font-size:.9rem; border-top:1px solid rgba(2,6,23,.08);}
+
+    footer{max-width:var(--max); margin: 14px auto 0; color: var(--muted); font-size: .9rem; text-align:center;}
+    @media (min-width: 980px){.brand img{height:48px}}
+    @media (prefers-reduced-motion: reduce){.btn{transition:none}}
+  /* Protección básica (anti-copy/paste) */
+    .protected{
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+    button.btn{
+      font: inherit;
+      cursor: pointer;
+    }
+    .zoom-badge{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      padding:10px 12px;
+      border-radius:999px;
+      border:1px solid rgba(2,6,23,.10);
+      background: rgba(0,0,0,0);
+      color: var(--muted);
+      font-weight:800;
+      min-width:72px;
+    }
+
+  </style>
+</head>
+
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+
+  <header>
+    <div class="wrap">
+      <div class="top">
+        <div class="brand" aria-label="Identidad institucional">
+          <img src="img/inter-san-german.png" alt="Universidad Interamericana de Puerto Rico, Recinto de San Germán" />
+          <div class="divider" role="presentation"></div>
+          <img src="img/ucan-ppoha.png" alt="Logo del proyecto UCAN-PPOHA" />
+        </div>
+        <div class="actions">
+          <a class="btn ghost" href="#contenido">Contenido</a>
+          <button class="btn" id="zoomOut" type="button" aria-label="Disminuir tamaño de letra">A-</button>
+          <button class="btn" id="zoomReset" type="button" aria-label="Restablecer tamaño de letra">Reset</button>
+          <button class="btn" id="zoomIn" type="button" aria-label="Aumentar tamaño de letra">A+</button>
+          <span class="zoom-badge" id="zoomLabel" aria-live="polite">100%</span>
+
+          <a class="btn primary" href="mailto:ucan_ppoha@intersg.edu?subject=Taller%20Objetivos%20de%20aprendizaje%20con%20metodolog%C3%ADas%20activas">Contactar</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="card" aria-label="Contenido del taller">
+      <div class="card-head">
+        <span class="pill">Taller • UCAN-PPOHA</span>
+        <h1>Redacción de objetivos de aprendizaje con metodologías activas</h1>
+        <p class="subtitle">
+          Contenido de la presentación convertido a HTML. Se incluyen tablas en formato web y, adicionalmente,
+          una vista de cada diapositiva para asegurar que se vean todas las gráficas/elementos visuales.
+        </p>
+      </div>
+
+      <div class="card-body">
+        
+        <div class="protected" id="protected">
+<details class="toc-top">
+          <summary>Secciones (opcional)</summary>
+          <div class="chips" aria-label="Enlaces a secciones">
+            <a class='chip' href='#1-taller'>Taller</a> <a class='chip' href='#2-objetivos-del-taller'>Objetivos del taller</a> <a class='chip' href='#3-qué-hace-bueno-a-un-objetivo'>¿Qué hace “bueno” a un objetivo?</a> <a class='chip' href='#4-profundidad-cognitiva-dok-webb'>Profundidad cognitiva: DOK (Webb)</a> <a class='chip' href='#5-bloom-y-por-qué-no-basta-con-el-verbo'>Bloom (y por qué no basta con “el verbo”)</a> <a class='chip' href='#6-1-redactar-la-situación'>1) Redactar la “situación”</a> <a class='chip' href='#7-2-elegir-el-verbo-conducta-observable'>2) Elegir el verbo (conducta observable)</a> <a class='chip' href='#8-3-definir-la-adecuacidad-criterio-medible'>3) Definir la adecuacidad (criterio medible)</a> <a class='chip' href='#9-validación-rápida-checklist'>Validación rápida: checklist</a> <a class='chip' href='#10-del-objetivo-a-la-experiencia-metodologías-y-evidencias'>Del objetivo a la experiencia: metodologías y evidencias</a> <a class='chip' href='#11-diferenciación-y-andamiaje-scaffolding'>Diferenciación y andamiaje (scaffolding)</a> <a class='chip' href='#12-plantillas-rápidas-por-metodología'>Plantillas rápidas (por metodología)</a> <a class='chip' href='#13-bloom-para-la-era-digital-referencia-visual'>Bloom para la era digital (referencia visual)</a> <a class='chip' href='#14-actividad-integradora-1520-min'>Actividad integradora (15–20 min)</a> <a class='chip' href='#15-cierre-3-decisiones-para-implementar'>Cierre: 3 decisiones para implementar</a>
+          </div>
+        </details>
+
+        
+<section class="section" id="1-taller">
+  <div class="section-head">
+    <span class="kicker">Diapositiva 1</span>
+    <h2>Taller</h2>
+  </div>
+  <div class="section-body">
+    <p>Redacción de objetivos de aprendizaje
+con metodologías activas</p><p>Estructura • Bloom (era digital) • DOK • Adecuacidad • Alineamiento con actividades y evidencias</p><p>Hoy vamos a…</p><ol>
+<li>Identificar la complejidad cognitiva (DOK + Bloom).</li>
+<li>Redactar objetivos medibles: Situación + Verbo + Adecuacidad.</li>
+<li>Seleccionar metodología y diseñar evidencia/evaluación alineadas.</li>
+<li>Validar con checklist y ajustar para virtual/híbrido.</li>
+</ol><p>Material base: Manual de objetivos de aprendizaje con metodologías (documento provisto).</p>
+
+</div>
+</section>
+
+<section class="section" id="2-objetivos-del-taller">
+  <div class="section-head">
+    <span class="kicker">Diapositiva 2</span>
+    <h2>Objetivos del taller</h2>
+  </div>
+  <div class="section-body">
+    <p>Punto de partida</p><p>Al finalizar, las y los participantes podrán:</p><p>Crear correctamente la situación para los objetivos de aprendizaje.
+Exponer adecuadamente los verbos para los objetivos de aprendizaje.
+Redactar criterios de adecuacidad medibles para los objetivos de aprendizaje.
+Construir con seguridad los objetivos de aprendizaje.</p><p>Dinámica</p><p>Regla de oro</p><ul>
+<li>En parejas: escribe 1 objetivo típico de tu curso (tal como lo harías hoy).</li>
+<li>Lo reescribiremos al final usando el esquema completo.</li>
+</ul><p>Objetivo, actividad y evaluación deben medir *el mismo desempeño* y con la *misma profundidad* cognitiva.</p><p>Sugerencia de tiempo: 5 min (encuadre + diagnóstico rápido).</p>
+
+</div>
+</section>
+
+<section class="section" id="3-qué-hace-bueno-a-un-objetivo">
+  <div class="section-head">
+    <span class="kicker">Diapositiva 3</span>
+    <h2>¿Qué hace “bueno” a un objetivo?</h2>
+  </div>
+  <div class="section-body">
+    <p>Estructura</p><p>Situación</p><p>Verbo</p><p>Adecuacidad</p><p>Contexto + momento
+(“al finalizar…”)</p><p>Conducta observable
+(Bloom/DOK)</p><p>Criterio medible
+(calidad/tiempo/precisión)</p><p>Opcional (cuando la metodología lo amerite):</p><ul>
+<li>Evidencia/Producto (informe, prototipo, portafolio)</li>
+<li>Criterio de evaluación (rúbrica/lista de cotejo)</li>
+</ul><p>Ejemplo rápido</p><p>“Al finalizar el estudio del módulo ___, el estudiante podrá **analizar** evidencia y **justificar** una solución
+**satisfactoriamente**, citando al menos ___ fuentes.”</p><p>Clave: la adecuacidad debe ser verificable (no solo “bien”).</p>
+
+
+<figure class="slide-figure">
+  <img class="slide-img" src="media/slide-03-graph.png" alt="Gráfica de la diapositiva 3" loading="lazy" />
+  <figcaption>Gráfica (Diapositiva 3).</figcaption>
+</figure>
+</div>
+</section>
+
+<section class="section" id="4-profundidad-cognitiva-dok-webb">
+  <div class="section-head">
+    <span class="kicker">Diapositiva 4</span>
+    <h2>Profundidad cognitiva: DOK (Webb)</h2>
+  </div>
+  <div class="section-body">
+    <p>Marco 1</p><p>DOK estima *cuán compleja* es la tarea cognitiva (más allá del verbo).</p><p>Los 4 niveles</p><p>DOK 1: recuerdo/ejecución simple (definir, identificar, seguir pasos).
+DOK 2: aplicar destrezas y decisiones sencillas (comparar, organizar, explicar con ejemplos).
+DOK 3: razonamiento estratégico (justificar, analizar evidencia, evaluar alternativas).
+DOK 4: desempeño extendido (planificar, investigar, sintetizar y producir a lo largo del tiempo).</p><p>Tip: el mismo verbo puede caer en distintos DOK según el *contexto* y la *evidencia*.</p><p>Uso recomendado: alinear objetivo ↔ actividad ↔ evaluación con el mismo DOK esperado.</p>
+
+
+<figure class="slide-figure">
+  <img class="slide-img" src="media/slide-04-graph.png" alt="Gráfica de la diapositiva 4" loading="lazy" />
+  <figcaption>Gráfica (Diapositiva 4).</figcaption>
+</figure>
+</div>
+</section>
+
+<section class="section" id="5-bloom-y-por-qué-no-basta-con-el-verbo">
+  <div class="section-head">
+    <span class="kicker">Diapositiva 5</span>
+    <h2>Bloom (y por qué no basta con “el verbo”)</h2>
+  </div>
+  <div class="section-body">
+    <p>Marco 2</p><p>Bloom ayuda a seleccionar verbos y procesos cognitivos; DOK ayuda a “calibrar” la profundidad real.</p><p>Crear</p><p>Dos errores comunes</p><ol>
+<li>“Subir Bloom” solo cambiando el verbo, sin cambiar la tarea.</li>
+<li>Pedir un producto complejo, pero evaluar solo recuerdo (desalineación).</li>
+</ol><p>Evaluar</p><p>Analizar</p><p>Aplicar</p><p>Chequeo rápido</p><p>Comprender</p><ul>
+<li>¿Qué evidencia producirá el estudiante?</li>
+<li>¿Qué decisiones/razonamiento exige?</li>
+<li>¿Cuánto tiempo/iteración/investigación requiere?</li>
+</ul><p>Recordar</p><p>Bloom = proceso; DOK = demanda cognitiva del desempeño.</p>
+
+
+<figure class="slide-figure">
+  <img class="slide-img" src="media/slide-05-graph.png" alt="Gráfica de la diapositiva 5" loading="lazy" />
+  <figcaption>Gráfica (Diapositiva 5).</figcaption>
+</figure>
+</div>
+</section>
+
+<section class="section" id="6-1-redactar-la-situación">
+  <div class="section-head">
+    <span class="kicker">Diapositiva 6</span>
+    <h2>1) Redactar la “situación”</h2>
+  </div>
+  <div class="section-body">
+    <p>Construcción</p><p>Definición (en breve)</p><p>Una situación de aprendizaje es un conjunto de actividades articuladas en un lapso y contexto específicos,
+orientadas a un propósito educativo.</p><p>Inicios recomendados (plantillas):</p><p>Al finalizar el estudio del módulo ___, los estudiantes podrán…
+Mediante el estudio del módulo ___, los estudiantes podrán…
+Mediante el uso de ___, los estudiantes podrán…
+A través del estudio del módulo ___, los estudiantes podrán…
+Al finalizar la lectura de ___, los estudiantes podrán…
+Luego de haber leído el contenido temático del módulo ___, los estudiantes podrán…</p><p>Consejo: especifica el “momento” (al finalizar…), el recurso (con ___) y/o el contexto.</p>
+
+</div>
+</section>
+
+<section class="section" id="7-2-elegir-el-verbo-conducta-observable">
+  <div class="section-head">
+    <span class="kicker">Diapositiva 7</span>
+    <h2>2) Elegir el verbo (conducta observable)</h2>
+  </div>
+  <div class="section-body">
+    <p>Construcción</p><p>Criterio</p><p>El verbo describe una conducta observable y se alinea con el nivel cognitivo deseado (Bloom/DOK).</p><p>Mini-banco (ejemplos):</p><p>Recordar</p><p>Comprender</p><p>Aplicar</p><ul>
+<li>definir</li>
+<li>identificar</li>
+<li>listar</li>
+<li>reconocer</li>
+</ul><ul>
+<li>explicar</li>
+<li>resumir</li>
+<li>clasificar</li>
+<li>comparar</li>
+</ul><ul>
+<li>implementar</li>
+<li>ejecutar</li>
+<li>usar</li>
+<li>resolver</li>
+</ul><p>Analizar</p><p>Evaluar</p><p>Crear</p><ul>
+<li>descomponer</li>
+<li>contrastar</li>
+<li>inferir</li>
+<li>organizar</li>
+</ul><ul>
+<li>criticar</li>
+<li>valorar</li>
+<li>defender</li>
+<li>revisar</li>
+</ul><ul>
+<li>diseñar</li>
+<li>construir</li>
+<li>idear</li>
+<li>producir</li>
+</ul><p>Nota práctica</p><p>Evita verbos no observables (“comprender”, “aprender”, “conocer”) sin evidencia que los haga verificables.</p><p>Tip: usa la Taxonomía Digital de Bloom cuando la actividad implique TIC (p. ej., blog, podcast, wiki).</p>
+
+
+<figure class="slide-figure">
+  <img class="slide-img" src="media/slide-07-graph.png" alt="Gráfica de la diapositiva 7" loading="lazy" />
+  <figcaption>Gráfica (Diapositiva 7).</figcaption>
+</figure>
+</div>
+</section>
+
+<section class="section" id="8-3-definir-la-adecuacidad-criterio-medible">
+  <div class="section-head">
+    <span class="kicker">Diapositiva 8</span>
+    <h2>3) Definir la adecuacidad (criterio medible)</h2>
+  </div>
+  <div class="section-body">
+    <p>Construcción</p><p>¿Qué es?</p><p>El criterio mínimo de calidad/precisión/completitud para determinar si el objetivo se logró.
+Definirlo desde el diseño facilita alinear evidencia y evaluación (rúbrica/lista de cotejo).</p><p>Más medible</p><p>Más ambiguo (evitar)</p><ul>
+<li>sin errores</li>
+<li>en ≤ 10 minutos</li>
+<li>≥ 70% de reactivos</li>
+<li>no menos de 300 palabras</li>
+<li>citando al menos ___ fuentes</li>
+<li>con rúbrica provista (≥ nivel “satisfactorio”)</li>
+</ul><ul>
+<li>bien</li>
+<li>adecuadamente (sin criterio)</li>
+<li>con facilidad</li>
+<li>correctamente (sin descriptor)</li>
+</ul><p>Traduce “bien” en un criterio que puedas observar o calificar.</p>
+
+
+<figure class="slide-figure">
+  <img class="slide-img" src="media/slide-08-graph.png" alt="Gráfica de la diapositiva 8" loading="lazy" />
+  <figcaption>Gráfica (Diapositiva 8).</figcaption>
+</figure>
+</div>
+</section>
+
+<section class="section" id="9-validación-rápida-checklist">
+  <div class="section-head">
+    <span class="kicker">Diapositiva 9</span>
+    <h2>Validación rápida: checklist</h2>
+  </div>
+  <div class="section-body">
+    <p>Calidad</p><p>Ejemplo completo</p><p>Checklist</p><p>Situación: “Al finalizar la lectura del módulo ___…”
+Verbo: “analizar / justificar”
+Adecuacidad: “satisfactoriamente, citando al menos ___ fuentes”</p>
+<p>Objetivo: “Al finalizar…, el estudiante podrá analizar evidencia y justificar una solución
+satisfactoriamente, citando al menos ___ fuentes.”</p><ul class='checklist'>
+<li>¿Incluye una situación clara y contextualizada?</li>
+<li>¿El verbo corresponde al nivel cognitivo deseado (Bloom)?</li>
+<li>¿La adecuacidad es medible y específica?</li>
+<li>¿Está redactado con claridad (sin ambigüedades)?</li>
+<li>¿Refleja lo que se espera al final del módulo/actividad?</li>
+<li>¿Evidencia y evaluación miden exactamente ese desempeño?</li>
+</ul><p>Mini-ejercicio (5 min)</p><ol>
+<li>¿Qué parte es situación, verbo y adecuacidad?</li>
+<li>¿Qué evidencia lo haría observable?</li>
+<li>¿Qué cambiarías para que sea medible?</li>
+</ol><p>Checklist = control de calidad antes de diseñar actividades y evaluación.</p>
+
+</div>
+</section>
+
+<section class="section" id="10-del-objetivo-a-la-experiencia-metodologías-y-evidencias">
+  <div class="section-head">
+    <span class="kicker">Diapositiva 10</span>
+    <h2>Del objetivo a la experiencia: metodologías y evidencias</h2>
+  </div>
+  <div class="section-body">
+    <p>Alineamiento</p><p>Selecciona una metodología que apoye el resultado y define evidencia + evaluación alineadas.</p><p>PBL (Proyectos)</p><p>Experiencial</p><p>Verbos: Diseñar, construir, desarrollar…
+Act.: Proyecto por fases; roles; bitácora; presentación final.
+Evid.: Producto final + rúbrica; co/auto-evaluación.</p><p>Verbos: Simular, ejecutar, demostrar…
+Act.: Simulaciones; laboratorios; casos; screencast.
+Evid.: Evidencia práctica + lista de cotejo.</p><p>Alianzas (comunidad/industria)</p><p>Soft skills</p><p>Verbos: Colaborar, entrevistar, proponer…
+Act.: Invitados; entrevistas; cliente real; servicio.
+Evid.: Bitácora + presentación a socio externo.</p><p>Verbos: Argumentar, negociar, liderar…
+Act.: Debates; peer review; roles; acuerdos.
+Evid.: Rúbrica de comunicación/equipo + feedback.</p><p>Indagación / Problemas</p><p>Mundo real + portafolio</p><p>Verbos: Investigar, analizar, justificar…
+Act.: Pregunta guía; fuentes; datos; discusión.
+Evid.: Reporte + matriz de evidencia + rúbrica.</p><p>Verbos: Aplicar, integrar, validar, mejorar…
+Act.: Casos reales; plantillas profesionales; herramientas del campo.
+Evid.: Entregable listo para empleo + rúbrica.</p><p>Regla: método → actividades → evidencia → evaluación (todo alineado al objetivo).</p>
+
+</div>
+</section>
+
+<section class="section" id="11-diferenciación-y-andamiaje-scaffolding">
+  <div class="section-head">
+    <span class="kicker">Diapositiva 11</span>
+    <h2>Diferenciación y andamiaje (scaffolding)</h2>
+  </div>
+  <div class="section-body">
+    <p>Inclusión</p><p>Idea clave</p><p>Ofrecer apoyos graduales (guía → ejemplo → práctica) y opciones de entrega para sostener el logro del objetivo
+con distintos puntos de partida.</p><p>Estrategias típicas</p><p>Evidencia y evaluación</p><ul>
+<li>Choice board (opciones equivalentes de evidencia)</li>
+<li>Recursos escalonados (básico → intermedio → avanzado)</li>
+<li>Modelos/ejemplos y checklist de proceso</li>
+<li>Retroalimentación por etapas (hitos)</li>
+</ul><ul>
+<li>Evidencias por niveles (hitos)</li>
+<li>Rúbrica con criterios por etapa</li>
+<li>Registro de apoyos (para decisiones de mejora)</li>
+</ul><p>Tip: el andamiaje no baja el estándar; baja la barrera de acceso.</p>
+
+</div>
+</section>
+
+<section class="section" id="12-plantillas-rápidas-por-metodología">
+  <div class="section-head">
+    <span class="kicker">Diapositiva 12</span>
+    <h2>Plantillas rápidas (por metodología)</h2>
+  </div>
+  <div class="section-body">
+    <p>Atajos</p><p>Más usadas</p><p>Otras</p><ul>
+<li>PBL: Al finalizar el módulo ___, el estudiante podrá diseñar un(a) ___ con originalidad, usando una rúbrica.</li>
+<li>Experiencial: Luego de la demostración y práctica de ___, el estudiante podrá ejecutar la tarea ___ con seguridad y sin errores.</li>
+<li>Alianzas: Tras la interacción con ___, el estudiante podrá proponer una solución ___ adecuadamente, justificándola con evidencia.</li>
+</ul><ul>
+<li>Soft skills: Al finalizar la actividad colaborativa ___, el estudiante podrá argumentar y comunicar con claridad, respetando criterios de la rúbrica.</li>
+<li>Indagación/Problemas: Dado el problema ___, el estudiante podrá analizar evidencia y justificar una solución, citando al menos ___ fuentes.</li>
+<li>Mundo real/Evidencias: A través del caso profesional ___, el estudiante podrá producir un(a) ___ correctamente, usando el formato del campo.</li>
+<li>Andamiaje: Con apoyo gradual, el estudiante podrá completar ___ correctamente; luego, lo realizará de forma independiente.</li>
+</ul><p>Usa estas plantillas como borrador; luego ajusta verbo, evidencia y adecuacidad.</p>
+
+</div>
+</section>
+
+<section class="section" id="13-bloom-para-la-era-digital-referencia-visual">
+  <div class="section-head">
+    <span class="kicker">Diapositiva 13</span>
+    <h2>Bloom para la era digital (referencia visual)</h2>
+  </div>
+  <div class="section-body">
+    <p>TIC</p><p>Úsala para seleccionar verbos y productos cuando el aprendizaje use herramientas digitales.</p><div class="table-wrap" role="region" aria-label="Tabla (Diapositiva 13)" tabindex="0">
+  <table>
+    <thead><tr><th scope='col'>Nivel (Bloom)</th><th scope='col'>Verbos (ejemplos)</th><th scope='col'>Producto digital (ejemplos)</th></tr></thead>
+    <tbody>
+      <tr><td>Recordar</td><td>listar<br>repetir<br>definir<br>identificar<br>reconocer<br>localizar<br>memorizar
+citar<br>describir<br>nombrar<br>mencionar<br>indicar<br>señalar<br>seleccionar
+enumerar<br>registrar<br>apuntar<br>etiquetar<br>rotular<br>subrayar<br>resaltar
+marcar<br>copiar<br>recitar<br>reproducir<br>observar<br>consultar<br>buscar
+ubicar<br>ordenar<br>emparejar<br>completar<br>recopilar<br>clasificar<br>archivar
+catalogar<br>indexar<br>guardar<br>recuperar<br>descargar<br>recordar<br>leer</td><td>quiz rápido (Forms/Kahoot)<br>glosario<br>flashcards<br>lista de términos</td></tr><tr><td>Comprender</td><td>explicar<br>resumir<br>parafrasear<br>interpretar<br>ejemplificar<br>ilustrar<br>describir
+clasificar<br>agrupar<br>ordenar<br>comparar<br>contrastar<br>relacionar<br>asociar
+distinguir<br>diferenciar<br>inferir<br>concluir<br>generalizar<br>sintetizar<br>reconstruir
+traducir<br>clarificar<br>comentar<br>anotar<br>preguntar<br>responder<br>argumentar
+justificar<br>visualizar<br>esquematizar<br>mapear<br>representar<br>organizar<br>categorizar
+predecir<br>estimar<br>expresar<br>interpretar datos<br>identificar ideas<br>dar ejemplos<br>explicar con tus palabras</td><td>mapa conceptual<br>infografía<br>foro breve<br>anotaciones colaborativas</td></tr><tr><td>Aplicar</td><td>usar<br>aplicar<br>utilizar<br>ejecutar<br>implementar<br>poner en práctica<br>resolver
+simular<br>demostrar<br>practicar<br>calcular<br>emplear<br>operar<br>configurar
+instalar<br>integrar<br>conectar<br>cargar<br>desplegar<br>automatizar<br>programar
+ensayar<br>experimentar<br>seguir instrucciones<br>completar<br>probar<br>ajustar<br>adaptar
+replicar<br>manipular<br>transformar<br>convertir<br>reutilizar<br>documentar<br>administrar
+gestionar<br>montar<br>ensamblar<br>trazar<br>realizar procedimientos<br>aplicar una técnica<br>desarrollar una solución</td><td>tutorial corto<br>simulación/lab virtual<br>ejercicio interactivo (H5P)<br>guía paso a paso</td></tr><tr><td>Analizar</td><td>analizar<br>descomponer<br>separar<br>diferenciar<br>comparar<br>contrastar<br>organizar
+clasificar<br>categorizar<br>agrupar<br>jerarquizar<br>relacionar<br>vincular<br>asociar
+inferir<br>deducir<br>examinar<br>investigar<br>detectar<br>identificar<br>rastrear
+mapear<br>diagramar<br>modelar<br>correlacionar<br>segmentar<br>ordenar<br>interpretar datos
+identificar patrones<br>atribuir<br>explicar causas<br>formular hipótesis<br>cuestionar<br>desentrañar<br>depurar
+desglosar<br>verificar relaciones<br>priorizar variables<br>extraer evidencia<br>comparar fuentes<br>organizar evidencia<br>sintetizar hallazgos</td><td>análisis de caso<br>tabla/gráfico de datos<br>discusión guiada<br>informe breve</td></tr><tr><td>Evaluar</td><td>evaluar<br>juzgar<br>valorar<br>justificar<br>argumentar<br>defender<br>criticar
+debatir<br>decidir<br>seleccionar<br>priorizar<br>comparar criterios<br>ponderar<br>estimar
+medir<br>comprobar<br>verificar<br>validar<br>revisar<br>calificar<br>recomendar
+concluir<br>determinar<br>aprobar<br>rechazar<br>auditar<br>diagnosticar<br>certificar
+corregir<br>retroalimentar<br>refinar<br>cuestionar<br>sustentar<br>emitir juicio<br>aplicar una rúbrica
+evaluar calidad<br>evaluar evidencia<br>valorar impacto<br>examinar resultados<br>emitir recomendación<br>verificar coherencia<br>evaluar riesgos</td><td>rúbrica<br>debate<br>revisión por pares<br>checklist de calidad</td></tr><tr><td>Crear</td><td>crear<br>diseñar<br>idear<br>imaginar<br>inventar<br>planificar<br>producir
+construir<br>desarrollar<br>elaborar<br>generar<br>redactar<br>componer<br>ilustrar
+bosquejar<br>esbozar<br>prototipar<br>modelar<br>maquetar<br>programar<br>grabar
+filmar<br>editar<br>animar<br>mezclar<br>remixar<br>integrar<br>personalizar
+innovar<br>publicar<br>difundir<br>presentar<br>lanzar<br>colaborar<br>curar contenidos
+narrar<br>storyboardear<br>diseñar experiencias<br>crear materiales<br>construir un producto<br>producir una solución<br>desarrollar un proyecto</td><td>podcast<br>video<br>prototipo<br>sitio web/portafolio<br>proyecto final</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>Tip: cambia el *producto* (podcast, wiki, prototipo) para elevar el proceso, no solo el verbo.</p>
+
+</div>
+</section>
+
+<section class="section" id="14-actividad-integradora-1520-min">
+  <div class="section-head">
+    <span class="kicker">Diapositiva 14</span>
+    <h2>Actividad integradora (15–20 min)</h2>
+  </div>
+  <div class="section-body">
+    <p>Práctica</p><p>Instrucciones</p><ol>
+<li>Elige un tema/contenido real de tu curso.</li>
+<li>Define el nivel: Bloom (proceso) + DOK (profundidad).</li>
+<li>Redacta 2 objetivos: uno “base” (DOK 2) y uno “riguroso” (DOK 3–4).</li>
+<li>Selecciona una metodología y diseña evidencia + rúbrica/lista de cotejo.</li>
+</ol><p>Objetivo A (DOK 2)</p><p>Situación: ____ | Verbo: ____ | Adecuacidad: ____ | Evidencia: ____ | Evaluación: ____</p><p>Objetivo B (DOK 3–4)</p><p>Situación: ____ | Verbo: ____ | Adecuacidad: ____ | Evidencia: ____ | Evaluación: ____</p><p>Cierre de la actividad</p><p>Intercambia tu objetivo con otra pareja y valida con el checklist. Ajusta antes de compartir en plenaria.</p><p>Entregable sugerido: 2 objetivos + 1 evidencia + 1 instrumento de evaluación (borrador).</p>
+
+</div>
+</section>
+
+<section class="section" id="15-cierre-3-decisiones-para-implementar">
+  <div class="section-head">
+    <span class="kicker">Diapositiva 15</span>
+    <h2>Cierre: 3 decisiones para implementar</h2>
+  </div>
+  <div class="section-body">
+    <p>Salida</p><p>Checklist final (antes de publicar tu módulo)</p><ol>
+<li>¿El objetivo declara desempeño observable + criterio medible?</li>
+<li>¿Actividad y evidencia “obligan” al mismo Bloom/DOK declarado?</li>
+<li>¿La rúbrica/lista de cotejo evalúa exactamente ese desempeño?</li>
+</ol><p>Para contextos virtuales/híbridos</p><p>Para elevar rigor sin “cargar”</p><ul>
+<li>Diseña con intención: herramienta digital al servicio del objetivo.</li>
+<li>Retroalimentación por hitos (no solo al final).</li>
+<li>Andamiaje visible: guías, modelos, checklists.</li>
+</ul><ul>
+<li>Aumenta decisiones/justificación (DOK 3) antes de aumentar volumen.</li>
+<li>Pide síntesis/transferencia a un caso nuevo (DOK 4) con tiempo suficiente.</li>
+<li>Usa co/auto-evaluación para sostener iteración.</li>
+</ul><p>Gracias. Siguiente paso recomendado: convertir 1 unidad completa a este esquema (objetivos + evidencias + rúbricas).</p>
+</div>
+</section>
+
+<section class="section" id="genially">
+  <div class="section-head">
+    <span class="kicker">Recurso</span>
+    <h2>Presentación interactiva (Genially)</h2>
+  </div>
+  <div class="section-body">
+    <div style="width: 100%;"><div style="position: relative; padding-bottom: 56.25%; padding-top: 0; height: 0;"><iframe title="Objetivos de aprendizaje y metodologías" frameborder="0" width="1200" height="675" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;" src="https://view.genially.com/698f2b48f10a346ecf8f89b0" type="text/html" allowscriptaccess="always" allowfullscreen="true" scrolling="yes" allownetworking="all"></iframe> </div> </div>
+  </div>
+</section>
+        </div>
+
+
+
+      </div>
+    </section>
+
+    <footer>
+      Universidad Interamericana de Puerto Rico • Recinto de San Germán • UCAN-PPOHA
+    </footer>
+  </main>
+<script>
+(function () {
+  // ---- Zoom de letras (A-, Reset, A+) ----
+  var root = document.documentElement;
+  var min = 0.85, max = 1.35, step = 0.05;
+  var key = "uipr_font_scale";
+  var zoomLabel = document.getElementById("zoomLabel");
+
+  function clamp(v){ return Math.min(max, Math.max(min, v)); }
+  function apply(v){
+    v = clamp(v);
+    root.style.setProperty("--font-scale", v.toFixed(2));
+    try { localStorage.setItem(key, String(v.toFixed(2))); } catch(e) {}
+    if (zoomLabel) zoomLabel.textContent = Math.round(v * 100) + "%";
+    return v;
+  }
+
+  var current = 1;
+  try {
+    var saved = parseFloat(localStorage.getItem(key));
+    if (!isNaN(saved)) current = saved;
+  } catch(e) {}
+  current = apply(current);
+
+  var btnIn = document.getElementById("zoomIn");
+  var btnOut = document.getElementById("zoomOut");
+  var btnReset = document.getElementById("zoomReset");
+
+  if (btnIn) btnIn.addEventListener("click", function(){ current = apply(current + step); });
+  if (btnOut) btnOut.addEventListener("click", function(){ current = apply(current - step); });
+  if (btnReset) btnReset.addEventListener("click", function(){ current = apply(1); });
+
+  // ---- Bloqueo básico de copiar/pegar/selección (best-effort) ----
+  // Nota: no controla el contenido dentro de iframes (Genially) por ser cross-site.
+  function prevent(e){ e.preventDefault(); return false; }
+
+  document.addEventListener("copy", prevent);
+  document.addEventListener("cut", prevent);
+  document.addEventListener("paste", prevent);
+  document.addEventListener("contextmenu", prevent);
+  document.addEventListener("dragstart", prevent);
+  document.addEventListener("selectstart", prevent);
+
+  document.addEventListener("keydown", function(e){
+    var k = (e.key || "").toLowerCase();
+    if ((e.ctrlKey || e.metaKey) && (k === "c" || k === "x" || k === "v" || k === "a" || k === "s" || k === "p")) {
+      prevent(e);
+    }
+  });
+})();
+</script>
+</body>
+</html>
